@@ -15,7 +15,8 @@ Rank three English Kubernetes notes for a Korean query using cosine similarity.
 ```sh
 cd src
 python3.12 main.py
-python3.12 -m unittest -v
+uv sync --extra notebook
+uv run pytest -q
 ```
 
 ## Live API run
@@ -27,3 +28,15 @@ uv run main.py --live --query "메모리 부족으로 종료된 파드"
 ```
 
 [Experiment notes (KO)](docs/00-research-plan.md) · [OpenAI Embeddings](https://developers.openai.com/api/docs/guides/embeddings)
+
+<!-- case -->
+## Search English runbooks with Korean incident reports
+
+[Run in Jupyter](src/notebooks/01-runbooks.ipynb) · [Python](src/case01_runbooks/main.py) · [CI](https://github.com/jyje/pilot-openai-embeddings/actions/workflows/ci.yml)
+
+```sh
+# From src/
+uv run --extra notebook jupyter lab notebooks/01-runbooks.ipynb
+```
+
+Offline examples use fixtures. Set OPENAI_API_KEY before starting Jupyter and switch LIVE to True for billable requests. Keep credentials out of cells.
