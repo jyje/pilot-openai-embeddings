@@ -8,35 +8,35 @@
 
 </div>
 
-한국어 질문과 영어 Kubernetes 문서 3건을 한 번에 임베딩하고 코사인 유사도로 정렬합니다.
+## 실제 사용 사례
 
-## 오프라인 미리보기와 테스트
+- [01 한국어 장애 설명으로 영어 런북 검색](src/notebooks/01-runbooks.ipynb) · [Python](src/case01_runbooks/sample.py)
+- [02 중복 이슈 후보 찾기](src/notebooks/02-duplicates.ipynb) · [Python](src/case02_duplicates/sample.py)
+- [03 플랫폼 요청을 담당 팀으로 라우팅](src/notebooks/03-intent.ipynb) · [Python](src/case03_intent/sample.py)
+- [04 자연어로 MCP 도구 후보 검색](src/notebooks/04-tools.ipynb) · [Python](src/case04_tools/sample.py)
 
-```sh
+모든 노트북이 공통 [Python 실행 코드](src/report.py)를 사용합니다. 모의 응답으로 먼저 실행하고 실제 API 응답과 비교하세요.
+
+```bash
 cd src
-python3.12 main.py
 uv sync --extra notebook
 uv run pytest -q
+uv run python report.py 2
+uv run --extra notebook jupyter lab notebooks
 ```
 
-## 실제 API 실행
+## [Live notebooks](https://github.com/jyje/pilot-openai-embeddings/actions/workflows/live.yml)
 
-uv를 설치하고 환경 변수 `OPENAI_API_KEY`를 설정하세요. 실제 요청에는 비용이 발생합니다. 모델은 `OPENAI_MODEL`로 변경할 수 있습니다.
+1. 저장소 Actions Secret `OPENAI_API_KEY`를 교체하세요. 키를 셀이나 실행 입력에 붙여 넣지 마세요.
+2. Run workflow에서 main과 사례 번호를 선택하세요. preview는 무료이고 `live`는 과금됩니다.
 
-```sh
-uv run main.py --live --query "메모리 부족으로 종료된 파드"
+실행된 노트북은 Actions 아티팩트로 14일간 보관됩니다. 공개 저장소이므로 공개 가능한 합성 데이터만 사용하세요. publish를 선택하면 완료된 유료 결과를 별도 results 브랜치에 게시합니다. 기본 CI는 키가 없어도 실행됩니다.
+
+```bash
+# Billable CLI example from src/
+uv run python report.py 2 --mode live
 ```
 
-[실험 기록](docs/00-research-plan.md) · [OpenAI Embeddings](https://developers.openai.com/api/docs/guides/embeddings)
+text-embedding-3-small · $0.02 / 1M input tokens
 
-<!-- case -->
-## 한국어 장애 설명으로 영어 런북 검색
-
-[주피터에서 실행](src/notebooks/01-runbooks.ipynb) · [Python](src/case01_runbooks/main.py) · [CI](https://github.com/jyje/pilot-openai-embeddings/actions/workflows/ci.yml)
-
-```sh
-# From src/
-uv run --extra notebook jupyter lab notebooks/01-runbooks.ipynb
-```
-
-기본값은 모의 응답입니다. 실제 호출은 OPENAI_API_KEY를 환경 변수로 설정한 뒤 LIVE를 True로 바꾸세요. 노트북 실행 결과에 키를 저장하지 마세요.
+[Pricing](https://developers.openai.com/api/docs/pricing) · 2026-12-29 · 토큰 사용량 기반 추정치이며 실제 청구액과 차이가 날 수 있습니다.

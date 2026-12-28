@@ -1,0 +1,4 @@
+- [01 한국어 장애 설명으로 영어 런북 검색](../src/notebooks/01-runbooks.ipynb) · [Python](../src/case01_runbooks/sample.py)
+- [02 중복 이슈 후보 찾기](../src/notebooks/02-duplicates.ipynb) · [Python](../src/case02_duplicates/sample.py)
+- [03 플랫폼 요청을 담당 팀으로 라우팅](../src/notebooks/03-intent.ipynb) · [Python](../src/case03_intent/sample.py)
+- [04 자연어로 MCP 도구 후보 검색](../src/notebooks/04-tools.ipynb) · [Python](../src/case04_tools/sample.py)

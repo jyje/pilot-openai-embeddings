@@ -8,35 +8,32 @@
 
 </div>
 
-Rank three English Kubernetes notes for a Korean query using cosine similarity.
+## Sample notebooks
 
-## Offline preview and tests
+- [01 한국어 장애 설명으로 영어 런북 검색](src/notebooks/01-runbooks.ipynb) · [Python](src/case01_runbooks/sample.py)
+- [02 중복 이슈 후보 찾기](src/notebooks/02-duplicates.ipynb) · [Python](src/case02_duplicates/sample.py)
+- [03 플랫폼 요청을 담당 팀으로 라우팅](src/notebooks/03-intent.ipynb) · [Python](src/case03_intent/sample.py)
+- [04 자연어로 MCP 도구 후보 검색](src/notebooks/04-tools.ipynb) · [Python](src/case04_tools/sample.py)
 
-```sh
+Every notebook uses the same [Python runner](src/report.py). Offline fixtures demonstrate the workflow. Only live calls measure model performance.
+
+```bash
 cd src
-python3.12 main.py
 uv sync --extra notebook
 uv run pytest -q
+uv run python report.py 2
+uv run --extra notebook jupyter lab notebooks
 ```
 
-## Live API run
+## [Live notebooks](https://github.com/jyje/pilot-openai-embeddings/actions/workflows/live.yml)
 
-Install uv and set OPENAI_API_KEY in your environment. Live requests incur charges. Override the default model with OPENAI_MODEL.
+Replace the Actions secret OPENAI_API_KEY. Run the workflow on main with a sample number. Preview is free. Use live for billable requests. Use public, synthetic inputs only. Artifacts expire after 14 days. Select publish to save completed live results to a separate results branch.
 
-```sh
-uv run main.py --live --query "메모리 부족으로 종료된 파드"
+```bash
+# Billable CLI example from src/
+uv run python report.py 2 --mode live
 ```
 
-[Experiment notes (KO)](docs/00-research-plan.md) · [OpenAI Embeddings](https://developers.openai.com/api/docs/guides/embeddings)
+text-embedding-3-small · $0.02 / 1M input tokens
 
-<!-- case -->
-## Search English runbooks with Korean incident reports
-
-[Run in Jupyter](src/notebooks/01-runbooks.ipynb) · [Python](src/case01_runbooks/main.py) · [CI](https://github.com/jyje/pilot-openai-embeddings/actions/workflows/ci.yml)
-
-```sh
-# From src/
-uv run --extra notebook jupyter lab notebooks/01-runbooks.ipynb
-```
-
-Offline examples use fixtures. Set OPENAI_API_KEY before starting Jupyter and switch LIVE to True for billable requests. Keep credentials out of cells.
+[Pricing](https://developers.openai.com/api/docs/pricing) · 2026-12-29 · Estimated from reported usage. Actual charges may differ.
