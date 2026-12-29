@@ -46,3 +46,16 @@ text-embedding-3-small · $0.02 / 1M input tokens
 [GitHub Actions](https://github.com/jyje/pilot-openai-embeddings/actions/workflows/live-verification.yml)에서 4개 사례를 실제 OpenAI API로 실행합니다. 실행 요약의 영구 보고서에서 전체 입력, 실제 응답, reasoning 요약 제공 여부, 판정 기준을 확인할 수 있습니다.
 
 이전 실행은 [01번 오프라인 미리보기](https://github.com/jyje/pilot-openai-embeddings/actions/runs/52410090139)을 다뤘습니다. 전체 워크플로에서는 모든 사례를 같은 기록 형식으로 다시 실행합니다. [검증 방법](https://github.com/jyje/pilot-openai-llm/tree/main/verification)
+
+### 실제 임베딩 결과 인용
+
+애플리케이션은 API가 반환한 벡터를 코사인 유사도로 정렬합니다. **질의 12개 모두** 기대한 후보가 1위였습니다. 표는 사례별 실측값 하나를 인용했으며, 점수는 소수점 다섯 자리로 반올림했습니다. [사례별 공개 기록과 원본 벡터](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1)
+
+| 사례 | 원본 질의 | 1위 후보 | 코사인 유사도 |
+|---|---|---|---:|
+| 01 런북 검색 | 메모리 부족으로 종료 | Inspect OOMKilled memory limits | 0.32264 |
+| 02 중복 이슈 검색 | 한글 PDF 글자가 사라져요 | PDF export missing Korean characters | 0.52596 |
+| 03 요청 라우팅 | 배포를 이전 버전으로 되돌려주세요 | Delivery: rollbacks and deployment history | 0.27942 |
+| 04 도구 검색 | 최근 컨테이너 로그 | get_logs: read container log messages | 0.30190 |
+
+**같은 실행에서 관련도가 낮았던 실제 후보.** `메모리 부족으로 종료`에 `Check image registry credentials`는 **0.12366**으로 최하위였습니다. `최근 컨테이너 로그`에 `query_metrics: fetch Prometheus time series`는 **0.22687**로 2위였고, `get_logs`가 **0.30190**으로 1위였습니다. 이번 실행에서 기대 후보가 1위를 놓친 질의는 없었습니다.
