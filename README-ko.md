@@ -2,9 +2,18 @@
 
 # 🚀 OpenAI Embeddings
 
-![Python](https://img.shields.io/badge/Python-3.12-blue) ![uv](https://img.shields.io/badge/uv-project-purple)
+코사인 유사도로 다국어 런북, 중복 이슈, 플랫폼 요청, MCP 도구를 검색합니다.
 
-[English](README.md) · [한국어](README-ko.md)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/)
+[![OpenAI model](https://img.shields.io/badge/OpenAI-text--embedding--3--small-10A37F)](https://developers.openai.com/api/docs/models/text-embedding-3-small)
+[![Jupyter](https://img.shields.io/badge/Notebooks-Jupyter-F37626)](https://jupyter.org/)
+[![uv](https://img.shields.io/badge/Dependencies-uv-6B4FBB)](https://docs.astral.sh/uv/)
+
+[English](README.md) · [한국어](README-ko.md) · [예제 노트북](#실제-사용-사례) · [전체 검증](#전체-실제-api-검증) · [공개 인덱스](https://github.com/jyje/pilot-openai-llm/blob/main/verification/README.md#published-verification-index)
+
+<!-- verification:latest:start -->
+**4/4** 사례 통과 · [최신 성공 CI](https://github.com/jyje/pilot-openai-embeddings/actions/runs/52426963335) · [공개 보고서](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1)
+<!-- verification:latest:end -->
 
 </div>
 
@@ -42,8 +51,6 @@ text-embedding-3-small · $0.02 / 1M input tokens
 [Pricing](https://developers.openai.com/api/docs/pricing) · 2026-12-29 · 토큰 사용량 기반 추정치이며 실제 청구액과 차이가 날 수 있습니다.
 
 ## 전체 실제 API 검증
-
-[최신 성공 CI](https://github.com/jyje/pilot-openai-embeddings/actions/runs/52426963335) · [공개 보고서](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1)
 
 [GitHub Actions](https://github.com/jyje/pilot-openai-embeddings/actions/workflows/live-verification.yml)에서 4개 사례를 실제 OpenAI API로 실행합니다. 실행 요약의 영구 보고서에서 전체 입력, 실제 응답, reasoning 요약 제공 여부, 판정 기준을 확인할 수 있습니다.
 
