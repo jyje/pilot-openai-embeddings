@@ -12,7 +12,7 @@ Rank multilingual runbooks, issues, platform requests, and MCP tools with cosine
 [English](README.md) · [한국어](README-ko.md) · [Notebooks](#sample-notebooks) · [Full verification](#full-live-verification) · [Public index](https://github.com/jyje/pilot-openai-llm/blob/main/verification/README.md#published-verification-index)
 
 <!-- verification:latest:start -->
-**4/4** scenarios passed · [Latest successful CI](https://github.com/jyje/pilot-openai-embeddings/actions/runs/52426963335) · [Public report](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1)
+**4/4** scenarios passed · [Latest successful CI](https://github.com/jyje/pilot-openai-embeddings/actions/runs/52426963335/attempts/1) · [Public report](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1)
 <!-- verification:latest:end -->
 
 </div>

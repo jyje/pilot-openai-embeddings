@@ -12,7 +12,7 @@
 [English](README.md) · [한국어](README-ko.md) · [예제 노트북](#실제-사용-사례) · [전체 검증](#전체-실제-api-검증) · [공개 인덱스](https://github.com/jyje/pilot-openai-llm/blob/main/verification/README.md#published-verification-index)
 
 <!-- verification:latest:start -->
-**4/4** 사례 통과 · [최신 성공 CI](https://github.com/jyje/pilot-openai-embeddings/actions/runs/52426963335) · [공개 보고서](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1)
+**4/4** 사례 통과 · [최신 성공 CI](https://github.com/jyje/pilot-openai-embeddings/actions/runs/52426963335/attempts/1) · [공개 보고서](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1)
 <!-- verification:latest:end -->
 
 </div>
